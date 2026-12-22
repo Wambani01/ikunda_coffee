@@ -17,7 +17,7 @@ npm run dev
 | Founder story | `founderStory` in `app/about/page.tsx` |
 | Payment options | `lib/payments.ts` |
 
-Prices are in Tanzanian shillings. A product with `price: null` shows "Price on request".
+The current prices are sample values, not real ones. Prices are in Tanzanian shillings. A product with `price: null` shows "Price on request".
 
 ## Not connected yet
 

@@ -8,7 +8,6 @@ type Cart = {
   lines: Line[];
   count: number;
   subtotal: number;
-  unpriced: boolean; // true when a line has no published price
   add: (slug: string, qty?: number) => void;
   setQty: (slug: string, qty: number) => void;
   remove: (slug: string) => void;
@@ -55,8 +54,7 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
       ready,
       lines,
       count: lines.reduce((n, l) => n + l.qty, 0),
-      subtotal: lines.reduce((n, l) => n + (l.product.price ?? 0) * l.qty, 0),
-      unpriced: lines.some((l) => l.product.price === null),
+      subtotal: lines.reduce((n, l) => n + l.product.price * l.qty, 0),
       add: (slug, qty = 1) => update((p) => ({ ...p, [slug]: clamp((p[slug] ?? 0) + qty) })),
       setQty: (slug, qty) => update((p) => ({ ...p, [slug]: clamp(qty) })),
       remove: (slug) => update(({ [slug]: _, ...rest }) => rest),

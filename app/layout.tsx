@@ -9,7 +9,7 @@ import { WhatsAppFloat } from "@/components/whatsapp";
 
 export const metadata: Metadata = {
   title: { default: "Ikunda Coffee | Experience the Taste of Tanzania", template: "%s | Ikunda Coffee" },
-  description: "Ikunda Coffee brings Tanzanian coffee to your cup in 250g, 500g and 1kg packs. Order online or on WhatsApp.",
+  description: "Ikunda Coffee brings Tanzanian coffee to your cup: 100% Arabica from Kilimanjaro. Order on WhatsApp.",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

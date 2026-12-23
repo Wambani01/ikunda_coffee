@@ -1,8 +1,10 @@
 "use client";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { MAX_QTY, useCart } from "./cart";
+import { WhatsAppIcon } from "./whatsapp";
+import { orderLink } from "@/lib/order";
+import { product } from "@/lib/products";
 
 export function Qty({ value, onChange, label }: { value: number; onChange: (n: number) => void; label: string }) {
   return (
@@ -29,16 +31,15 @@ export function AddToCart({ slug, qty = 1, className = "btn" }: { slug: string; 
   );
 }
 
-export function ProductBuy({ slug, name }: { slug: string; name: string }) {
+export function ProductBuy() {
   const [qty, setQty] = useState(1);
-  const { add, count } = useCart();
-  const router = useRouter();
+  const { count } = useCart();
   return (
     <div className="buy">
-      <Qty value={qty} onChange={setQty} label={name} />
+      <Qty value={qty} onChange={setQty} label={product.name} />
       <div className="actions">
-        <AddToCart slug={slug} qty={qty} />
-        <button type="button" className="btn ghost" onClick={() => { add(slug, qty); router.push("/checkout"); }}>Order Now</button>
+        <a className="btn" href={orderLink([{ product, qty }])} target="_blank" rel="noopener noreferrer"><WhatsAppIcon /> Order on WhatsApp</a>
+        <AddToCart slug={product.slug} qty={qty} className="btn ghost" />
       </div>
       {count > 0 && <Link href="/cart" className="link">View cart ({count})</Link>}
     </div>

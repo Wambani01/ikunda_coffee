@@ -1,18 +1,25 @@
 import type { Metadata } from "next";
-import { ProductGrid } from "@/components/product-grid";
-import { deliveryNote } from "@/lib/products";
+import { Gallery } from "@/components/gallery";
+import { ProductBuy } from "@/components/buy";
+import { deliveryNote, formatPrice, product } from "@/lib/products";
 
-export const metadata: Metadata = { title: "Shop Coffee" };
+export const metadata: Metadata = { title: "Shop Coffee", description: product.description };
 
 export default function Shop() {
   return (
-    <section className="section wrap">
-      <header className="head">
-        <h1>Shop Coffee</h1>
-        <p>Ikunda Coffee from Tanzania in 250g, 500g and 1kg packs.</p>
-      </header>
-      <ProductGrid />
-      <p className="note center">{deliveryNote} Pack images are temporary mock-ups.</p>
+    <section className="section wrap product">
+      <Gallery photos={product.photos} />
+      <div>
+        <p className="crumb">Shop</p>
+        <h1>{product.name}</h1>
+        <p className="price big">{formatPrice(product.price)}</p>
+        <p>{product.description}</p>
+        <ProductBuy />
+        <div className="delivery">
+          <h2>Delivery</h2>
+          <p>{deliveryNote} Tell us there which roast and grind you would like.</p>
+        </div>
+      </div>
     </section>
   );
 }

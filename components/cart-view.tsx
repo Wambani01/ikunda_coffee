@@ -2,15 +2,17 @@
 import Link from "next/link";
 import { useCart } from "./cart";
 import { Qty } from "./buy";
-import { Pack } from "./pack";
+import { WhatsAppIcon } from "./whatsapp";
+import { orderLink } from "@/lib/order";
+import Image from "next/image";
 import { formatPrice } from "@/lib/products";
 
 export function Totals() {
-  const { subtotal, unpriced } = useCart();
+  const { subtotal } = useCart();
   return (
     <dl className="totals">
       <dt>Subtotal</dt>
-      <dd>{unpriced ? "To be confirmed" : formatPrice(subtotal)}</dd>
+      <dd>{formatPrice(subtotal)}</dd>
       <dt>Delivery</dt>
       <dd>To be confirmed</dd>
     </dl>
@@ -28,7 +30,7 @@ export function CartView() {
       <ul className="lines">
         {lines.map(({ product, qty }) => (
           <li key={product.slug}>
-            <Link href={`/shop/${product.slug}`} className="stage thumb" aria-label={product.name}><Pack product={product} /></Link>
+            <Link href="/shop" className="photo thumb" aria-label={product.name}><Image src={product.photos[0].src} alt="" fill sizes="110px" /></Link>
             <div>
               <h2>{product.name}</h2>
               <p>{formatPrice(product.price)}</p>
@@ -37,14 +39,15 @@ export function CartView() {
                 <button type="button" className="link" onClick={() => remove(product.slug)}>Remove</button>
               </div>
             </div>
-            <p className="line-total">{product.price === null ? "—" : formatPrice(product.price * qty)}</p>
+            <p className="line-total">{formatPrice(product.price * qty)}</p>
           </li>
         ))}
       </ul>
       <aside className="summary">
         <h2>Order Summary</h2>
         <Totals />
-        <Link href="/checkout" className="btn">Checkout</Link>
+        <a className="btn" href={orderLink(lines)} target="_blank" rel="noopener noreferrer"><WhatsAppIcon /> Checkout on WhatsApp</a>
+        <p className="note">Your order is placed once you press send in WhatsApp. No payment is taken on this website.</p>
         <Link href="/shop" className="link">Continue shopping</Link>
       </aside>
     </div>

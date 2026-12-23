@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Photo } from "@/components/photo";
-import { ProductGrid } from "@/components/product-grid";
+import { ProductBuy } from "@/components/buy";
+import { formatPrice, product } from "@/lib/products";
 import { images } from "@/lib/images";
 
 const reasons = [
@@ -14,19 +15,21 @@ export default function Home() {
   return (
     <>
       <section className="hero">
-        <Photo img={images.hero} className="hero-bg" sizes="100vw" priority />
-        <div className="wrap hero-copy">
-          <h1>Experience the Taste of Tanzania.</h1>
-          <p>Discover the richness, aroma and authentic character of Tanzanian coffee, carefully brought to your cup.</p>
-          <div className="actions">
-            <Link href="/shop" className="btn light">Shop Coffee</Link>
-            <Link href="/about" className="btn outline-light">Discover Our Story</Link>
+        <div className="wrap hero-grid">
+          <div className="hero-copy">
+            <h1>Experience the Taste of Tanzania.</h1>
+            <p>Discover the richness, aroma and authentic character of Tanzanian coffee, carefully brought to your cup.</p>
+            <div className="actions">
+              <Link href="/shop" className="btn light">Shop Coffee</Link>
+              <Link href="/about" className="btn outline-light">Discover Our Story</Link>
+            </div>
           </div>
+          <Photo img={images.packFront} className="square" priority />
         </div>
       </section>
 
       <section className="section wrap split">
-        <Photo img={images.intro} className="tall" />
+        <Photo img={images.latte} className="tall" />
         <div>
           <h2>Rooted in Tanzania. Made for Coffee Lovers.</h2>
           <p>Ikunda Coffee is a Tanzanian coffee brand with a simple aim: to bring the richness of coffee from our country to your cup, and to make every part of that experience feel considered.</p>
@@ -35,12 +38,15 @@ export default function Home() {
       </section>
 
       <section className="section tint" id="collection">
-        <div className="wrap">
-          <header className="head">
-            <h2>Our Coffee Collection</h2>
-            <p>One coffee, three sizes. Choose the pack that suits your table.</p>
-          </header>
-          <ProductGrid />
+        <div className="wrap product">
+          <Photo img={images.twoPacks} className="tall" />
+          <div>
+            <h2>Our Coffee</h2>
+            <h3>{product.name}</h3>
+            <p className="price big">{formatPrice(product.price)}</p>
+            <p>{product.description}</p>
+            <ProductBuy />
+          </div>
         </div>
       </section>
 
@@ -60,18 +66,18 @@ export default function Home() {
             <p>From the bean to the brew to the first sip, at home or in your favourite café.</p>
           </header>
           <div className="mosaic">
-            <Photo img={images.brew} />
-            <Photo img={images.cup} />
-            <Photo img={images.moment} />
+            <Photo img={images.cafe} />
+            <Photo img={images.basket} />
+            <Photo img={images.inHand} />
           </div>
         </div>
       </section>
 
       <section className="section wrap split reverse">
-        <Photo img={images.origin} className="tall" />
+        <Photo img={images.packBack} className="square" />
         <div>
           <h2>Our Story</h2>
-          <p>Coffee is part of Tanzania’s landscape and daily life. Ikunda Coffee is our way of sharing it, with care for the cup and respect for where it comes from.</p>
+          <p>Our coffee is grown by local smallholder farmers on Mount Kilimanjaro, in volcanic soil and shaded by banana plants. Each cup is made for shared moments and time well spent.</p>
           <Link href="/about" className="btn ghost">Read Our Story</Link>
         </div>
       </section>

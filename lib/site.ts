@@ -8,7 +8,7 @@ export const site = {
   email: "ikundasandi8@gmail.com",
   location: "Tanzania", // e.g. "Street, City, Tanzania"
   socials: [
-    { label: "Instagram", url: "" },
+    { label: "Instagram", url: "https://www.instagram.com/ikunda_coffee_" },
     { label: "Facebook", url: "" },
     { label: "TikTok", url: "" },
   ],

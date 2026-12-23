@@ -1,10 +1,15 @@
 import type { Metadata } from "next";
+import { page } from "@/lib/seo";
 import { ContactForm } from "@/components/contact-form";
 import { Socials } from "@/components/socials";
 import { WhatsAppIcon } from "@/components/whatsapp";
 import { site, whatsappLink } from "@/lib/site";
 
-export const metadata: Metadata = { title: "Contact" };
+export const metadata: Metadata = page(
+  "Contact and WhatsApp Orders",
+  "Order Ikunda Coffee or ask a question on WhatsApp or by phone on +255 745 628 194, or by email.",
+  "/contact",
+);
 
 export default function Contact() {
   return (

@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { Photo } from "@/components/photo";
 import { ProductBuy } from "@/components/buy";
@@ -10,6 +11,8 @@ const reasons = [
   ["Rich Aroma", "The distinctive pleasure of coffee in every cup."],
   ["Made for Every Moment", "For everyday enjoyment and special occasions."],
 ];
+
+export const metadata: Metadata = { alternates: { canonical: "/" } };
 
 export default function Home() {
   return (

@@ -3,8 +3,8 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   async redirects() {
     return [
-      { source: "/shop/:size", destination: "/shop", permanent: false },
-      { source: "/checkout", destination: "/cart", permanent: false },
+      { source: "/shop/:size", destination: "/shop", permanent: true },
+      { source: "/checkout", destination: "/cart", permanent: true },
     ];
   },
 };

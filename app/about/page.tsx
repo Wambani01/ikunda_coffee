@@ -1,9 +1,14 @@
 import type { Metadata } from "next";
+import { page } from "@/lib/seo";
 import Link from "next/link";
 import { Photo } from "@/components/photo";
 import { images } from "@/lib/images";
 
-export const metadata: Metadata = { title: "Our Story" };
+export const metadata: Metadata = page(
+  "Our Story: Coffee from Mount Kilimanjaro",
+  "How Ikunda Coffee is grown by smallholder farmers on Mount Kilimanjaro, Tanzania, in volcanic soil and shaded by banana plants.",
+  "/about",
+);
 
 // Add the founder's story and company history here when ready. An empty string hides the section.
 const founderStory = "";

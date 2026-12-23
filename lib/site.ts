@@ -1,6 +1,7 @@
 // Business details. Edit this file to update the whole website.
 export const site = {
   name: "Ikunda Coffee",
+  url: "https://www.ikundacoffee.com",
   description: "100% Arabica coffee from Kilimanjaro, Tanzania.",
   phoneDisplay: "+255 745 628 194",
   phone: "+255745628194",
